@@ -26,3 +26,5 @@ int main(int argc, char** argv)
 	run(mode,echo);
 	exit(EXIT_SUCCESS);
 }
+// kommentar
+// kommentar
