@@ -86,22 +86,33 @@ void bfs(BST T, int* a, int max)
 bool is_member(BST T, int val)
 {
 	// TODO
-	return 	false;
+	if (!T)return 	false;
+	if( val == get_val(T))return true;
+	if( val < get_val(T))return is_member(get_LC(T), val);
+	else return is_member(get_RC(T), val);
+
+
 }
 //-----------------------------------------------------------------------------
 // height: returns height of BST T
 //-----------------------------------------------------------------------------
 int height(BST T)
 {
-	// TODO
-	return 0;
+	// DONE
+	if(!T)return false;
+	int L=height(get_LC(T));
+	int R=height(get_RC(T));
+	if(L>R)return L+1;
+	else return R+1;
 }
 //-----------------------------------------------------------------------------
 // size: returns size of BST T
 //-----------------------------------------------------------------------------
 int size(BST T)
 {
-	// TODO
+	// DONE
+	if(!T)return false;
+	return 1 + size(get_LC(T)) + size(get_RC(T));
 	return 0;
 }
 //-----------------------------------------------------------------------------
