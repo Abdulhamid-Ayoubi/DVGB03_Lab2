@@ -8,6 +8,8 @@
 // local function prototypes
 //-----------------------------------------------------------------------------
 static void _preorder(BST T, int* pos, int* a);
+static void _postorder(BST T, int* pos, int* a);
+static void _inorder(BST T, int* pos, int* a);
 //-----------------------------------------------------------------------------
 // public functions, exported through bst.h
 //-----------------------------------------------------------------------------
@@ -55,7 +57,9 @@ void preorder(BST T, int* a)
 //-----------------------------------------------------------------------------
 void inorder(BST T, int* a)
 {
-	// TODO
+	// DONE
+	int pos = 0;
+	_inorder(T, &pos, a);
 }
 //-----------------------------------------------------------------------------
 // postorder: puts the BST T values into array a in postorder
@@ -66,7 +70,9 @@ void inorder(BST T, int* a)
 //-----------------------------------------------------------------------------
 void postorder(BST T, int* a)
 {
-	// TODO
+	// DONE
+	int pos = 0;
+	_postorder(T, &pos, a);
 }
 //-----------------------------------------------------------------------------
 // bfs: puts the BST T values into array a in bfs-order, non-nodes
@@ -79,13 +85,15 @@ void postorder(BST T, int* a)
 void bfs(BST T, int* a, int max)
 {
 	// TODO
+
+
 }
 //-----------------------------------------------------------------------------
 // is_member: checks if value val is member of BST T
 //-----------------------------------------------------------------------------
 bool is_member(BST T, int val)
 {
-	// TODO
+	// DONE
 	if (!T)return 	false;
 	if( val == get_val(T))return true;
 	if( val < get_val(T))return is_member(get_LC(T), val);
@@ -113,7 +121,6 @@ int size(BST T)
 	// DONE
 	if(!T)return false;
 	return 1 + size(get_LC(T)) + size(get_RC(T));
-	return 0;
 }
 //-----------------------------------------------------------------------------
 // private helper functions, not exported
@@ -125,5 +132,26 @@ static void _preorder(BST T, int* pos, int* a)
 		a[(*pos)++] = get_val(T);
 		_preorder(get_LC(T), pos, a);
 		_preorder(get_RC(T), pos, a);
+	}
+}
+
+static void _postorder(BST T, int* pos, int* a)
+{
+	if (T)
+	{
+		_postorder(get_LC(T), pos, a);
+		_postorder(get_RC(T), pos, a);
+		a[(*pos)++] = get_val(T);
+	}
+}
+
+static void _inorder(BST T, int* pos, int* a)
+{
+	if (T)
+	{
+		_postorder(get_LC(T), pos, a);
+		a[(*pos)++] = get_val(T);
+		_postorder(get_RC(T), pos, a);
+		
 	}
 }
