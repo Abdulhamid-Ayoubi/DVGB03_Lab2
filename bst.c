@@ -10,7 +10,7 @@
 static void _preorder(BST T, int* pos, int* a);
 static void _postorder(BST T, int* pos, int* a);
 static void _inorder(BST T, int* pos, int* a);
-static void _bfs(BST T, int* pos, int* a,int max);
+static void _bfs(BST T, int pos, int* a,int max);
 //-----------------------------------------------------------------------------
 // public functions, exported through bst.h
 //-----------------------------------------------------------------------------
@@ -86,8 +86,11 @@ void postorder(BST T, int* a)
 void bfs(BST T, int* a, int max)
 {
 	// TODO
+	for(int i=0;i<max;i++){
+		a[i]=X;
+	}
 	int pos = 0;
-	_bfs(T, &pos, a,max);
+	_bfs(T, pos, a, max);
 
 }
 //-----------------------------------------------------------------------------
@@ -157,30 +160,15 @@ static void _inorder(BST T, int* pos, int* a)
 	}
 }
 
-static void _bfs(BST T, int* pos, int* a,int max)
+static void _bfs(BST T, int pos, int* a,int max)
 {
-	if (T)
+	// max är antal noder i träd. 2^nivåer
+	
+	if (T && pos<max)
 	{
-		BST ko[max];
-		int tail=0;
-		int head=0;
-
-		ko[tail++]=T;
-		for(int i=0;i<max;i++){
-			a[i]=X;
-		}
-    	while(head < tail && *pos < max){
-			BST current = ko[head++];
-
-			if (current){
-				a[(*pos)++] = get_val(current);
-				ko[tail++] = get_LC(current);
-				ko[tail++] = get_RC(current);
-			}
-			else{
-				a[(*pos)++] = X;
-			}
-		}
+		a[pos]=get_val(T);
+		_bfs(get_LC(T),2*pos + 1, a, max);
+		_bfs(get_RC(T),2*pos + 2, a,max);
 	}
 
 }
