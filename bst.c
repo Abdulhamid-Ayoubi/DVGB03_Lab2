@@ -10,6 +10,7 @@
 static void _preorder(BST T, int* pos, int* a);
 static void _postorder(BST T, int* pos, int* a);
 static void _inorder(BST T, int* pos, int* a);
+static void _bfs(BST T, int* pos, int* a,int max);
 //-----------------------------------------------------------------------------
 // public functions, exported through bst.h
 //-----------------------------------------------------------------------------
@@ -40,7 +41,7 @@ BST bst_rem(BST T, int val)
 // preorder: puts the BST T values into array a in preorder
 //-----------------------------------------------------------------------------
 //   2                    2
-//  / \	--> [2,1,3]      / \  --> [2,3]
+//  / \	--> [2,1,3]      / \  --> [2,3].  [1,2,3,4,5,6,7] [4,3,5,2,6,1,7]
 // 1  3                 *  3
 //-----------------------------------------------------------------------------
 void preorder(BST T, int* a)
@@ -85,7 +86,8 @@ void postorder(BST T, int* a)
 void bfs(BST T, int* a, int max)
 {
 	// TODO
-
+	int pos = 0;
+	_bfs(T, &pos, a,max);
 
 }
 //-----------------------------------------------------------------------------
@@ -98,7 +100,6 @@ bool is_member(BST T, int val)
 	if( val == get_val(T))return true;
 	if( val < get_val(T))return is_member(get_LC(T), val);
 	else return is_member(get_RC(T), val);
-
 
 }
 //-----------------------------------------------------------------------------
@@ -149,9 +150,37 @@ static void _inorder(BST T, int* pos, int* a)
 {
 	if (T)
 	{
-		_postorder(get_LC(T), pos, a);
+		_inorder(get_LC(T), pos, a);
 		a[(*pos)++] = get_val(T);
-		_postorder(get_RC(T), pos, a);
+		_inorder(get_RC(T), pos, a);
 		
 	}
+}
+
+static void _bfs(BST T, int* pos, int* a,int max)
+{
+	if (T)
+	{
+		BST ko[max];
+		int tail=0;
+		int head=0;
+
+		ko[tail++]=T;
+		for(int i=0;i<max;i++){
+			a[i]=X;
+		}
+    	while(head < tail && *pos < max){
+			BST current = ko[head++];
+
+			if (current){
+				a[(*pos)++] = get_val(current);
+				ko[tail++] = get_LC(current);
+				ko[tail++] = get_RC(current);
+			}
+			else{
+				a[(*pos)++] = X;
+			}
+		}
+	}
+
 }
