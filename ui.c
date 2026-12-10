@@ -44,7 +44,30 @@ void print_2d(int* a, int maxnodes)
 {
 	printf("\nTree 2d\n");
 	// TODO
+	// array already in bfs
+	// offset 2*
 	
+	int row_iterations=log2(maxnodes);  // height
+	int offset = maxnodes;
+	// row_iterations*2, \n // for i<height for j < row_iterations: print a[pos++]
+	// offset = 2^height
+	int pos=0;
+	int level_size = 1;
+	for(int i=0; i<=row_iterations;i++){
+		for(int k=0;k<offset;k++){
+				printf("  ");
+			}
+		offset-=level_size;
+		for(int j=0;j<level_size;j++){
+			
+			
+			printf("%d ",a[pos++]);
+			printf("  ");
+		}
+		level_size*=2;
+		printf("\n");
+	}
+
 	printf("\n");
 }
 //-----------------------------------------------------------------------------
