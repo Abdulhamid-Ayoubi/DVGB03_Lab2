@@ -188,6 +188,6 @@ static void _bst_rem(BST T, int val){
 	if(cval==val){
 		set_val(T, -42);
 	}
-	else if(cval<val) _bst_rem(get_LC(T), val);
-	else _bst_rem(get_RC(T), val);
+	else if(cval<val) _bst_rem(get_RC(T), val);
+	else _bst_rem(get_LC(T), val);
 }

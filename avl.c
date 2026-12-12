@@ -18,8 +18,12 @@ static AVL dlr(AVL T);
 //-----------------------------------------------------------------------------
 AVL avl_add(AVL T, int val)
 {
+	//DONE
 	if(DEBUG)printf("avl_add (%d)\n",val);
-	// TODO
+
+	T = bst_add(T, val);
+	T = balance(T);
+
 	return T;
 }
 //-----------------------------------------------------------------------------
@@ -27,8 +31,12 @@ AVL avl_add(AVL T, int val)
 //-----------------------------------------------------------------------------
 AVL avl_rem(AVL T, int val)
 {
+	//DONE
 	if(DEBUG)printf("avl_rem (%d)\n",val);
-	// TODO
+
+	T = bst_rem(T, val);
+	T = balance(T);
+
 	return T;
 }
 //-----------------------------------------------------------------------------
@@ -36,8 +44,29 @@ AVL avl_rem(AVL T, int val)
 //-----------------------------------------------------------------------------
 AVL balance(AVL T)
 {
-	// TODO
-	return srr(slr(drr(dlr(T))));
+	//DONE
+	if(T == NULL)
+		return T;
+
+	int bf = height(get_LC(T)) - height(get_RC(T));
+
+	if(bf > 1)
+	{
+		if(balance(get_LC(T)) >= 0)
+			return srr(T);
+		else
+			return drr(T);
+	}
+
+	if(bf < -1)
+	{
+		if(balance(get_RC(T)) <= 0)
+			return slr(T);
+		else
+			return dlr(T);
+	}
+
+	return T;
 }
 //=============================================================================
 // Private functions, for local use only
