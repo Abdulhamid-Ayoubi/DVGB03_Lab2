@@ -11,6 +11,7 @@ static void _preorder(BST T, int* pos, int* a);
 static void _postorder(BST T, int* pos, int* a);
 static void _inorder(BST T, int* pos, int* a);
 static void _bfs(BST T, int pos, int* a,int max);
+static void _bst_rem(BST T, int val);
 //-----------------------------------------------------------------------------
 // public functions, exported through bst.h
 //-----------------------------------------------------------------------------
@@ -29,14 +30,7 @@ BST bst_add(BST T, int v)
 		v > get_val(T)	?	cons(get_LC(T), T, add(get_RC(T), v)) :
 		/* duplicate */		T;
 }
-//-----------------------------------------------------------------------------
-// bst_rem: removes the value val from the BST (if it exists)
-//-----------------------------------------------------------------------------
-BST bst_rem(BST T, int val)
-{
-	// TODO
-	return T;
-}
+
 //-----------------------------------------------------------------------------
 // preorder: puts the BST T values into array a in preorder
 //-----------------------------------------------------------------------------
@@ -106,6 +100,21 @@ bool is_member(BST T, int val)
 
 }
 //-----------------------------------------------------------------------------
+// bst_rem: removes the value val from the BST (if it exists)
+//-----------------------------------------------------------------------------
+BST bst_rem(BST T, int val)
+{
+	// TODO
+	if(!is_member(T, val)){
+		return T;
+	}
+	else{ // den finns, avverka
+			_bst_rem(T,val);
+			return T;
+		}
+}
+
+//-----------------------------------------------------------------------------
 // height: returns height of BST T
 //-----------------------------------------------------------------------------
 int height(BST T)
@@ -171,4 +180,14 @@ static void _bfs(BST T, int pos, int* a,int max)
 		_bfs(get_RC(T),2*pos + 2, a,max);
 	}
 
+}
+	
+
+static void _bst_rem(BST T, int val){
+	int cval = get_val(T);
+	if(cval==val){
+		set_val(T, -42);
+	}
+	else if(cval<val) _bst_rem(get_LC(T), val);
+	else _bst_rem(get_RC(T), val);
 }

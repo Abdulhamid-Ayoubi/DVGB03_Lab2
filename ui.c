@@ -1,6 +1,7 @@
 //ui.c
 #include "ui.h"
 #include "global.h"
+#include <string.h>
 static bool echo = false;
 //-----------------------------------------------------------------------------
 // prints the BST T
@@ -40,33 +41,78 @@ void print_array(int* a, int size)
 // prints a tree, represented by the BFS order star array a of size maxnodes
 // in a 2-dimensional way
 //-----------------------------------------------------------------------------
+void print_space(int spaces){
+	for(int j=0;j<spaces;j++){
+			printf(" ");
+		}
+}
 void print_2d(int* a, int maxnodes)
 {
+	int pos=0;
 	printf("\nTree 2d\n");
 	// TODO
 	// array already in bfs
 	// offset 2*
-	
-	int row_iterations=log2(maxnodes);  // height
-	int offset = maxnodes;
-	// row_iterations*2, \n // for i<height for j < row_iterations: print a[pos++]
-	// offset = 2^height
-	int pos=0;
-	int level_size = 1;
-	for(int i=0; i<=row_iterations;i++){
-		for(int k=0;k<offset;k++){
-				printf("  ");
-			}
-		offset-=level_size;
-		for(int j=0;j<level_size;j++){
-			
-			
-			printf("%d ",a[pos++]);
-			printf("  ");
+	int a_len = maxnodes;
+	// Konvertering till string för att undvika -42
+	char strs[a_len][12]; // array med storlek a  med plats för integer
+
+	for(int i=0; i<a_len;i++){
+		if(a[i] == -42){
+			strcpy(strs[i], "*");
 		}
-		level_size*=2;
-		printf("\n");
+		else{
+			sprintf(strs[i],"%d", a[i]);
+		}
+		
 	}
+
+
+
+	
+	int levels=log2(maxnodes);  // height
+	int offset = maxnodes; // offset halves each level
+	int nodes_on_level = 1;
+	
+	print_space(offset*2);
+	printf("%s\n", strs[pos++]); // print root
+	nodes_on_level=2;
+	for(int i=0;i<levels;i++){ // foreach level
+		
+		
+		bool first = true;
+		for(int j=0;j<nodes_on_level;j++){
+			if(first){
+				print_space(offset-1);
+				printf("%s", strs[pos++]);
+				first=false;
+			}
+			else{
+				print_space(offset+1);
+				print_space(offset);
+				printf("%s", strs[pos++]);
+			}
+
+			
+		}
+		if(nodes_on_level>1) nodes_on_level*=2;
+		printf("\n");
+		offset/=2;
+		/*
+		 
+		               1
+		       2               3
+		   3       4       5       6   
+		
+		
+		
+		*/
+		
+		
+		
+	}
+	
+
 
 	printf("\n");
 }
