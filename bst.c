@@ -161,7 +161,7 @@ static bool _bst_remover(BST T, int val, BST parent, int last_direction){
 		else if(get_RC(T) != NULL && get_LC(T) == NULL){ // endast ett hbarn
 			// rc ska bli roten
 			
-			int temp = get_val(get_LC(T));
+			int temp = get_val(get_RC(T));
 			_bst_remover(T, temp, parent, last_direction);
 			set_val(T, temp);
 			
@@ -170,11 +170,13 @@ static bool _bst_remover(BST T, int val, BST parent, int last_direction){
 		else{
 			// två barn
 			BST temp = low_node(T);
+			int new_val = get_val(temp);
+
 			/*set_RC(temp, get_RC(T));
 			set_LC(temp, get_LC(T));*/
-			
-			_bst_remover(get_RC(T), get_val(temp), T, 1);
-			set_val(T, get_val(temp));
+
+			_bst_remover(get_RC(T), new_val, T, 1);
+			set_val(T, new_val);
 		}
 
 	}
