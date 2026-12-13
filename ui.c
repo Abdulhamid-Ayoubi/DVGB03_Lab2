@@ -1,3 +1,7 @@
+/*
+Abdulhamid Ayoubi
+Hugo Hagelin
+*/
 //ui.c
 #include "ui.h"
 #include "global.h"
