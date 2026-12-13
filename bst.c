@@ -203,7 +203,6 @@ static bool _bst_remover(BST T, int val, BST parent, int last_direction){
 	if(get_val(T)==val){ // root node
 		if(get_LC(T) == NULL && get_RC(T)==NULL){
 			if(last_direction == 2){ // root är löv => ta bort träd helt
-				printf("IF SATSEN KÖRDES\n");
 				return false;
 			}
 			else{
