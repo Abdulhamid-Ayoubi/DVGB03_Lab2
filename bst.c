@@ -80,7 +80,7 @@ void postorder(BST T, int* a)
 //-----------------------------------------------------------------------------
 void bfs(BST T, int* a, int max)
 {
-	// TODO
+	// DONE
 	for(int i=0;i<max;i++){
 		a[i]=X;
 	}
@@ -104,7 +104,7 @@ bool is_member(BST T, int val)
 // bst_rem: removes the value val from the BST (if it exists)
 //-----------------------------------------------------------------------------
 BST bst_rem(BST T, int val){
-	// TODO
+	// DONE
 	if(!is_member(T, val) || T==NULL){
 		return T;
 	}

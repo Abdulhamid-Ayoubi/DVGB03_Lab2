@@ -50,7 +50,7 @@ void print_2d(int* a, int maxnodes)
 {
 	int pos=0;
 	printf("\nTree 2d\n");
-	// TODO
+	// DONE
 	// array already in bfs
 	// offset 2*
 	int a_len = maxnodes;
