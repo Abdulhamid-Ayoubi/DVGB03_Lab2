@@ -1,3 +1,5 @@
+//Abdulhamid Ayoubi
+//Hugo Hagelin
 // main.c
 #include "ui.h"
 #include <unistd.h>
