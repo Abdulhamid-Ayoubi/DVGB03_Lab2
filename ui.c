@@ -76,7 +76,7 @@ void print_2d(int* a, int maxnodes)
 	
 	print_space(offset*2);
 	printf("%s\n", strs[pos++]); // print root
-	nodes_on_level=2;
+	nodes_on_level*=2;
 	for(int i=0;i<levels;i++){ // foreach level
 		
 		
@@ -95,7 +95,7 @@ void print_2d(int* a, int maxnodes)
 
 			
 		}
-		if(nodes_on_level>1) nodes_on_level*=2;
+		nodes_on_level*=2;
 		printf("\n");
 		offset/=2;
 		/*

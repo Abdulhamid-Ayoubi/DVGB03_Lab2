@@ -1,6 +1,7 @@
 // BST.h
 #ifndef BST_H
 #define BST_H
+#define no_direction 2
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>

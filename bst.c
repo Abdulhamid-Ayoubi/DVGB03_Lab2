@@ -113,9 +113,10 @@ BST bst_rem(BST T, int val){
 			/*
 			Steg 1
 			gå igenom träd tills nod hittad, ta alltid med parent
-			
 			*/
-			bool action = _bst_remover(T, val, T, 2);
+			// no_direction är för root noden då den inte 
+			// har förälder.
+			bool action = _bst_remover(T, val, T, no_direction);
 			if(action == false) return NULL;
 			else return T;
 			
@@ -202,7 +203,7 @@ static bool _bst_remover(BST T, int val, BST parent, int last_direction){
 	// last_direction = 0 => vänster  1 => höger 2=>null
 	if(get_val(T)==val){ // root node
 		if(get_LC(T) == NULL && get_RC(T)==NULL){
-			if(last_direction == 2){ // root är löv => ta bort träd helt
+			if(last_direction == no_direction){ // root är löv => ta bort träd helt
 				return false;
 			}
 			else{
@@ -239,9 +240,6 @@ static bool _bst_remover(BST T, int val, BST parent, int last_direction){
 			// två barn
 			BST temp = low_node(T);
 			int new_val = get_val(temp);
-
-			/*set_RC(temp, get_RC(T));
-			set_LC(temp, get_LC(T));*/
 
 			_bst_remover(get_RC(T), new_val, T, 1);
 			set_val(T, new_val);
