@@ -1,3 +1,9 @@
+/*
+Hugo Hagelin
+Abdulhamid Ayoubi
+
+*/
+
 //=============================================================================
 // bst.c - binary search tree, based on binary tree (bt.h/bt.c)
 //=============================================================================
@@ -11,8 +17,9 @@ static void _preorder(BST T, int* pos, int* a);
 static void _postorder(BST T, int* pos, int* a);
 static void _inorder(BST T, int* pos, int* a);
 static void _bfs(BST T, int pos, int* a,int max);
-static bool _bst_remover(BST T, int val, BST parent, int last_direction);
-static BST low_node(BST T);
+//static bool _bst_remover(BST T, int val, BST parent, int last_direction);
+static BST low_node_r(BST T);
+static BST low_node_l(BST T);
 //-----------------------------------------------------------------------------
 // public functions, exported through bst.h
 //-----------------------------------------------------------------------------
@@ -81,6 +88,7 @@ void postorder(BST T, int* a)
 void bfs(BST T, int* a, int max)
 {
 	// DONE
+	
 	for(int i=0;i<max;i++){
 		a[i]=X;
 	}
@@ -103,24 +111,35 @@ bool is_member(BST T, int val)
 //-----------------------------------------------------------------------------
 // bst_rem: removes the value val from the BST (if it exists)
 //-----------------------------------------------------------------------------
-BST bst_rem(BST T, int val){
-	// DONE
-	if(!is_member(T, val) || T==NULL){
-		return T;
-	}
-	
-	else{ // den finns, avverka
-			/*
-			Steg 1
-			gå igenom träd tills nod hittad, ta alltid med parent
-			*/
-			// no_direction är för root noden då den inte 
-			// har förälder.
-			bool action = _bst_remover(T, val, T, no_direction);
-			if(action == false) return NULL;
-			else return T;
-			
+/*
 
+*/
+BST bst_rem(BST T, int val)
+{
+	if(T == NULL) return T; // värdet finns inte
+
+	// sökning, rekursiv väljer höger eller vänster
+	if(val < get_val(T)) return cons(rem(get_LC(T), val), T, get_RC(T));
+	if(val > get_val(T)) return cons(get_LC(T), T, rem(get_RC(T), val));
+
+	// värdet är ett löv
+	if(get_LC(T) == NULL && get_RC(T) == NULL){
+		free(T);
+		return NULL;
+	}
+
+	// värdet har barn, hitta vikt, välj sida, välj algoritm, ersätt 
+	// med och ta bort optimala ersättaren
+	int diff = height(get_LC(T)) - height(get_RC(T));
+	if(diff >= 0){ // vikt lika eller högerviktad => gå vänster.
+		int new_val = get_val(low_node_l(T));
+		set_val(T, new_val);
+		return cons(rem(get_LC(T), new_val), T, get_RC(T));
+	}
+	else{ // högerviktad => gå vänster sen höger istället för höger sedan vänster. 
+		int new_val = get_val(low_node_r(T));
+		set_val(T, new_val);
+		return cons(get_LC(T), T, rem(get_RC(T), new_val));
 	}
 }
 
@@ -133,8 +152,8 @@ int height(BST T)
 	if(!T)return false;
 	int L=height(get_LC(T));
 	int R=height(get_RC(T));
-	if(L>R)return L+1;
-	else return R+1;
+	return L>R ? L+1 : R+1;
+	
 }
 //-----------------------------------------------------------------------------
 // size: returns size of BST T
@@ -192,67 +211,17 @@ static void _bfs(BST T, int pos, int* a,int max)
 
 }
 	
-static BST low_node(BST T){
+static BST low_node_r(BST T){
     T = get_RC(T);                 // ett steg höger
     while(get_LC(T) != NULL){      // sedan vänster så länge det går
         T = get_LC(T);
     }
     return T;
 }
-static bool _bst_remover(BST T, int val, BST parent, int last_direction){
-	// last_direction = 0 => vänster  1 => höger 2=>null
-	if(get_val(T)==val){ // root node
-		if(get_LC(T) == NULL && get_RC(T)==NULL){
-			if(last_direction == no_direction){ // root är löv => ta bort träd helt
-				return false;
-			}
-			else{
-				switch(last_direction){
-					case 0: // vänster
-						set_LC(parent, NULL);
-						break;
-					case 1: // höger
-						set_RC(parent, NULL);
-						break;
-					default:
-						break;
-						
-				}
-
-			}
-		}
-		else if(get_LC(T) != NULL && get_RC(T) == NULL){ // endast ett vbarn
-			
-			int temp = get_val(get_LC(T));
-			_bst_remover(T, temp, T, 0);
-			set_val(T, temp);
-		}
-		else if(get_RC(T) != NULL && get_LC(T) == NULL){ // endast ett hbarn
-			// rc ska bli roten
-			
-			int temp = get_val(get_RC(T));
-			_bst_remover(T, temp, parent, last_direction);
-			set_val(T, temp);
-			
-		}
-
-		else{
-			// två barn
-			BST temp = low_node(T);
-			int new_val = get_val(temp);
-
-			_bst_remover(get_RC(T), new_val, T, 1);
-			set_val(T, new_val);
-		}
-
-	}
-	else if(val > get_val(T)){ 
-		// höger
-		_bst_remover(get_RC(T), val, T, 1);
-	}
-	else if(val < get_val(T)){ 
-		// höger
-		_bst_remover(get_LC(T), val, T, 0);
-	}
-	return true;
+static BST low_node_l(BST T){
+    T = get_LC(T);                 // ett steg vänster
+    while(get_RC(T) != NULL){      // sedan höger så länge det går
+        T = get_RC(T);
+    }
+    return T;
 }

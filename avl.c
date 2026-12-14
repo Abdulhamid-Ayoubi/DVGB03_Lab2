@@ -1,3 +1,8 @@
+/*
+Hugo Hagelin
+Abdulhamid Ayoubi
+*/
+
 //=============================================================================
 // avl.c - AVL-tree based on binary search tree (bst.h/bst.c)
 //=============================================================================
@@ -17,6 +22,12 @@ static AVL dlr(AVL T);
 //-----------------------------------------------------------------------------
 // avl_add: adds the value val to AVL T in a balanced fashion
 //-----------------------------------------------------------------------------
+
+/*
+
+Output matchar avl.txt, därav inget förändras uteffter det. 
+
+*/
 AVL avl_add(AVL T, int val)
 {
 	//DONE

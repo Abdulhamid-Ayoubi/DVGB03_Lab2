@@ -1,6 +1,6 @@
 /*
-Abdulhamid Ayoubi
 Hugo Hagelin
+Abdulhamid Ayoubi
 */
 //ui.c
 #include "ui.h"
@@ -45,18 +45,13 @@ void print_array(int* a, int size)
 // prints a tree, represented by the BFS order star array a of size maxnodes
 // in a 2-dimensional way
 //-----------------------------------------------------------------------------
-void print_space(int spaces){
-	for(int j=0;j<spaces;j++){
-			printf(" ");
-		}
-}
+
 void print_2d(int* a, int maxnodes)
 {
 	int pos=0;
 	printf("\nTree 2d\n");
 	// DONE
 	// array already in bfs
-	// offset 2*
 	int a_len = maxnodes;
 	// Konvertering till string för att undvika -42
 	char strs[a_len][12]; // array med storlek a  med plats för integer
@@ -70,55 +65,26 @@ void print_2d(int* a, int maxnodes)
 		}
 		
 	}
-
-
-
-	
-	int levels=log2(maxnodes);  // height
-	int offset = maxnodes; // offset halves each level
+	int levels = log2(maxnodes);      // höjd - 1
+	int offset = (maxnodes+1)*2;        // +1 för att kunna halvera hela tiden. då max nivåer alltid är udda
 	int nodes_on_level = 1;
-	
-	print_space(offset*2);
-	printf("%s\n", strs[pos++]); // print root
-	nodes_on_level*=2;
-	for(int i=0;i<levels;i++){ // foreach level
-		
-		
-		bool first = true;
-		for(int j=0;j<nodes_on_level;j++){
-			if(first){
-				print_space(offset-1);
-				printf("%s", strs[pos++]);
-				first=false;
-			}
-			else{
-				print_space(offset+1);
-				print_space(offset);
-				printf("%s", strs[pos++]);
-			}
 
-			
+	for(int i=0; i<=levels; i++){     // varje nivå, roten inräknad
+		for(int j=0; j<nodes_on_level; j++){
+			printf("%*s%*s", offset, strs[pos++], offset, "");
+			// första nivån bli 7+1 * 2 = 16   16+16 = 32
+			// %*s fyller printen med mellanslag och sedan värdet så att det totala
+			// inte överskrider arg1 offset. 
 		}
-		nodes_on_level*=2;
+		// Nästa nivå.
 		printf("\n");
-		offset/=2;
-		/*
-		 
-		               1
-		       2               3
-		   3       4       5       6   
-		
-		
-		
-		*/
-		
-		
-		
+		nodes_on_level *= 2;
+		offset /= 2;
 	}
+
+
 	
-
-
-	printf("\n");
+	
 }
 //-----------------------------------------------------------------------------
 // prints the menu
